@@ -45,5 +45,16 @@ app.post('/texto', async (req, res) => {
 // Health check
 app.get('/', (req, res) => res.json({ status: 'online', projeto: 'Método Evolução Integrada' }))
 
+// Política de privacidade
+app.get('/privacidade', (req, res) => {
+  res.send(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Política de Privacidade</title></head><body style="font-family:sans-serif;max-width:700px;margin:40px auto;padding:0 20px">
+<h1>Política de Privacidade — Método Evolução Integrada</h1>
+<p>Última atualização: junho de 2025</p>
+<p>O Método Evolução Integrada coleta respostas de check-in semanal via WhatsApp (número de treinos, sono, humor, estresse, hidratação e peso) exclusivamente para acompanhamento de alunos pelo treinador.</p>
+<p>Os dados são usados somente para fins de orientação esportiva e não são compartilhados com terceiros.</p>
+<p>Para solicitar exclusão dos seus dados, entre em contato pelo WhatsApp ou e-mail: <strong>luucas.dubiella@gmail.com</strong></p>
+</body></html>`)
+})
+
 const PORT = process.env.PORT || 3000
 app.listen(PORT, () => console.log(`🚀 API rodando em http://localhost:${PORT}`))
